@@ -1,0 +1,57 @@
+PROCEDURE remplissage(set: ARRAY_OF INTEGER[50], n: INTEGER)
+VAR
+    i: INTEGER;
+BEGIN
+    REPEAT
+        Write("Enter the number of elements (max 50): ")
+        Read(n)
+    UNTIL (n > 0 AND n <= 50 AND n IS INTEGER)
+
+    FOR (i=0; i < n-1; i++)  DO
+        REPEAT
+            Write("Enter element")
+            Read(set[i])  
+        UNTIL (set[i] IS INTEGER)
+    END_FOR
+END
+// Algorithm sum of distinct elements in an array
+ALGORITHM distinct_elements
+VAR
+    set1, set2: ARRAY_OF INTEGER[50];
+    n, m, i, j,s,somme: INTEGER;
+BEGIN
+    remplissage(set1, n)
+    remplissage(set2, m)
+    // Set 1 : [3, 1, 7, 9], Set 2: [2, 4, 1, 9, 3]
+    // Output: 13 (distinct elements 4, 7, 2 )
+    somme=0
+    FOR (i=0; i <n-1; i++)  DO
+        s=0
+        j=0
+        REPEAT
+            SWITCH (set1[i]) DO
+                set2[j] : s=s+1
+                default : s=s+0
+            END_SWITCH
+            j=j+1
+        UNTIL (j>m)
+        if s==0 THEN
+            somme=set1[i]+somme
+    END_FOR
+    FOR (i=0; i <m-1; i++)  DO
+        s=0
+        j=0
+        REPEAT
+            SWITCH (set2[i]) DO
+                set1[j] : s=s+1
+                default : s=s+0
+            END_SWITCH
+            j=j+1
+        UNTIL (j>n)
+        if s==0 THEN
+            somme=set2[i]+somme
+    END_FOR
+    
+
+    Write("The sum of distinct elements is: ", somme)
+END

@@ -1,0 +1,80 @@
+PROCEDURE remplissage(v1, v2: ARRAY_OF FLOAT[50], n: INTEGER)
+VAR
+    i: INTEGER;
+BEGIN
+    REPEAT
+        Write("Enter the number of elements (max 50): ")
+        Read(n)
+    UNTIL (n > 0 AND n <= 50 AND n IS INTEGER)
+
+    FOR (i=0; i < n-1; i++)  DO
+          REPEAT
+            Write("Enter element")
+            Read(v1[i])  
+          UNTIL (v1[i] IS INTEGER)
+    END_FOR
+    FOR (i=0; i < n-1; i++)  DO
+          REPEAT
+            Write("Enter element")
+            Read(v2[i])  
+          UNTIL (v2[i] IS INTEGER)
+    END_FOR
+END
+
+// solution 2 using a procedure to calculate the dot product
+
+PROCEDURE dot_product(v1, v2: ARRAY_OF FLOAT[50], n: INTEGER, dot: FLOAT)
+VAR
+    i: INTEGER;
+BEGIN
+    dot = 0;
+    FOR i FROM 0 TO n-1 STEP step  DO
+        dot = dot + (v1[i] * v2[i])
+    END_FOR
+END
+
+
+
+ALGORITHM Orthogonal
+VAR
+    v1, v2 : ARRAY_OF FLOAT[50];
+    n: INTEGER;
+    dot: FLOAT;
+BEGIN
+    remplissage(v1, v2, n)
+    dot_product(v1, v2, n, dot)
+
+    IF (dot == 0) THEN
+        Write("The vectors are orthogonal.")
+    ELSE
+        Write("The vectors are not orthogonal.")
+    END_IF
+END
+
+// solution 2 using a function to calculate the dot product
+
+FUNCTION dot_product(v1, v2: ARRAY_OF FLOAT[50], n: INTEGER) : FLOAT
+VAR
+    i: INTEGER;
+    dot: FLOAT;
+BEGIN
+    dot = 0;
+    FOR i FROM 0 TO n-1 STEP step  DO
+        dot = dot + (v1[i] * v2[i])
+    END_FOR
+    RETURN dot ;
+END
+
+
+ALGORITHM Orthogonal
+VAR
+    v1, v2 : ARRAY_OF FLOAT[50];
+    n: INTEGER;
+BEGIN
+    remplissage(v1, v2, n)
+    IF (dot_product(v1, v2, n) == 0) THEN
+        Write("The vectors are orthogonal.")
+    ELSE
+        Write("The vectors are not orthogonal.")
+    END_IF
+END
